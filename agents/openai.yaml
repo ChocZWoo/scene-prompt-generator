@@ -1,4 +1,4 @@
 interface:
   display_name: "Scene Prompt Generator"
-  short_description: "根据场景想法或设定生成适用于不同图像生成工具的中英文提示词"
-  default_prompt: "使用 $scene-prompt-generator，根据我的场景想法或设定写一组适用于图像生成工具的中英文提示词。"
+  short_description: "中英文纯环境提示词，默认 Midjourney 生图、Nano Banana 2 编辑场景图与多角度"
+  default_prompt: "使用 $scene-prompt-generator，根据我的场景想法、设定或原图写一组中英文提示词。"

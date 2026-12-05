@@ -32,34 +32,23 @@ Established facts come first; necessary spatial details are then supplied. Signi
 
 ## Working with reference images
 
-If style-reference status is unknown, the assistant asks before delivering final prompts. Say “I have no style reference” to proceed without one, or provide a readable image or accessible folder. Filenames alone are insufficient.
+For a new location, provide a readable style reference or say that you have none. When you supply an existing scene image for a new angle, the edit uses its style.
 
 Label reference roles: layout, style, composition, materials, or color. One image can serve several roles. Style references do not automatically supply buildings, people, or story events. Consequential conflicts require clarification when context cannot resolve them.
 
-Same-location edits reuse the confirmed state, including “no reference.” A different location starts a new check unless you explicitly reuse that state. Without a reference or specified style, neutral visual goals fill the style section without choosing a medium or artistic movement.
+Same-location edits reuse the confirmed reference choice, including “no reference.” A different location starts a new check unless you explicitly reuse that choice. Without a reference or specified style, the prompt uses neutral descriptions of shapes, colors, and materials.
 
 ## Output
 
-Each language receives one complete, copyable prompt with three labeled sections:
+- **Original scene image.** By default, the skill writes a Midjourney text-to-image prompt. When you leave the composition open, it uses a three-quarter view looking diagonally into the scene along features such as a wall, road, or shoreline.
+- **Multi-angle edits.** By default, the skill writes a Nano Banana 2 edit prompt for each angle, all using the same selected scene image. The usual set is a left oblique view, a right oblique view, and a reverse wide shot. If the reverse would mostly show space hidden in the original, a high oblique view can replace it. You can also name a camera position or request several views on one sheet. [Bilingual camera edit templates](references/multi-angle-edits.md)
 
-```text
-内容：地点、布局、物件、材质与场景状态。
-风格：指定的画面表现与参考图特征。
-造型构图：视点、取景、空间层次、尺度与光照。
-```
-
-```text
-Content: Location, layout, objects, materials, and scene state.
-Style: Specified visual treatment and reference characteristics.
-Form and composition: Viewpoint, framing, depth, scale, and lighting.
-```
-
-Both versions carry the same meaning. Multiple views identify shared spatial anchors and individual changes. Other delivery formats can be requested.
+Each requested view gets a Chinese prompt and a matching English prompt that combine the environment, style, and composition. All views show the environment alone, with people, animals, and other characters excluded even from silhouettes and reflections. If you request an original and several angles, generate the original first and use that image for each edit.
 
 ## Installation
 
 1. Download the complete `scene-prompt-generator` folder.
-2. Copy it into your host application's configured skills directory, preserving `SKILL.md` and `agents/openai.yaml`.
+2. Copy it into your host application's configured skills directory, including `SKILL.md`, `agents/`, and `references/`.
 3. Follow the host's documented loading process; directory and refresh behavior depend on the host.
 
 In a host supporting explicit skill invocation, start with `$scene-prompt-generator` and your request. The assistant must be able to read any supplied references.
@@ -92,7 +81,7 @@ Use $scene-prompt-generator. Continue with the same valley and the previously co
 
 ## Tool adaptation and limits
 
-Without a named tool, output uses general natural language. Specifying one enables adaptation of formatting, references, requested parameters, and supported negative-prompt fields. Uncertain syntax requires official documentation. Links and unsupported controls are not invented.
+Name a platform for a particular step to use its prompt format. A reference used only for style still counts as a new image. The headings identify the location, purpose or camera angle, and language. The default output omits platform labels, aspect-ratio parameters, and ratio recommendations.
 
 This skill writes prompts, without generating images or geometry. A single image is an initial reference, not a verified production asset. Structural assessment requires actual results and may need layout drawings, additional views, or details. Without an image, only the prompt's intended design can be assessed.
 
@@ -102,6 +91,7 @@ This skill writes prompts, without generating images or geometry. A single image
 scene-prompt-generator/
 ├── SKILL.md
 ├── agents/openai.yaml
+├── references/multi-angle-edits.md
 ├── README.md
 └── README.zh-CN.md
 ```
